@@ -29,11 +29,19 @@ Tested on 25 August 2026 using the repository's installed dependencies.
 | Low | Frontend quality | Lint reports seven warnings. | Unused imports/catch variables appear in the dashboards, and both data-fetch effects omit their fetch function from dependencies. This can lead to stale-closure problems if those components evolve. |
 | Low | API policy | CORS allows every origin. | `app.use(cors())` accepts requests from any website. Restrict permitted origins for production. |
 
+<img width="621" height="610" alt="image" src="https://github.com/user-attachments/assets/5fcd0485-5381-455c-9c2b-34594b20df36" />
+
+<img width="1476" height="662" alt="image" src="https://github.com/user-attachments/assets/a8cd2a57-1043-4895-ac02-d92a36bdcc99" />
+
+
+
+
 ## Notes
 
 - The end-to-end upload check created one test candidate and one resume in the local SQLite development database.
 - The test uses mock AI because no OpenAI API key is configured. The parsed skills are therefore not derived from the uploaded resume.
 - The project compiled successfully despite the development launcher issue; the launcher failure is environment/runtime compatibility, not a TypeScript compilation error.
+
 
 ## Recommended priority
 
