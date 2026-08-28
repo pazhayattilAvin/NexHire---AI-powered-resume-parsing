@@ -1,0 +1,19 @@
+# Dependencies and generated builds
+**/node_modules/
+**/dist/
+backend/.run-build/
+
+# Local application data and uploaded documents
+backend/.env
+backend/*.db
+backend/prisma/*.db
+backend/uploads/
+backend/test_resume.pdf
+
+# Runtime logs
+*.log
+
+# Local AI-tool settings
+.agents/
+.claude/
+.windsurf/

@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String        @id @default(uuid())
+  name          String
+  email         String        @unique
+  password_hash String
+  role          String        @default("CANDIDATE") // "CANDIDATE" or "HR"
+  resumes       Resume[]
+  jobs          Job[]
+  applications  Application[]
+}
+
+model Resume {
+  id             String        @id @default(uuid())
+  candidate_id   String
+  candidate      User          @relation(fields: [candidate_id], references: [id])
+  file_url       String
+  extracted_data String        // JSON payload
+  uploaded_at    DateTime      @default(now())
+  applications   Application[]
+}
+
+model Job {
+  id                     String        @id @default(uuid())
+  hr_id                  String
+  hr                     User          @relation(fields: [hr_id], references: [id])
+  title                  String
+  description            String
+  extracted_requirements String        // JSON payload
+  created_at             DateTime      @default(now())
+  applications           Application[]
+}
+
+model Application {
+  id             String         @id @default(uuid())
+  candidate_id   String
+  candidate      User           @relation(fields: [candidate_id], references: [id])
+  job_id         String
+  job            Job            @relation(fields: [job_id], references: [id])
+  resume_id      String
+  resume         Resume         @relation(fields: [resume_id], references: [id])
+  ats_score      Int?
+  status         String         @default("APPLIED") // "APPLIED", "SHORTLISTED", "REJECTED"
+  applied_at     DateTime       @default(now())
+  match_analysis MatchAnalysis?
+}
+
+model MatchAnalysis {
+  id               String      @id @default(uuid())
+  application_id   String      @unique
+  application      Application @relation(fields: [application_id], references: [id])
+  matched_skills   String      // JSON payload
+  missing_skills   String      // JSON payload
+  partial_skills   String      // JSON payload
+  experience_score Int
+  education_score  Int
+  recommendation   String
+}
