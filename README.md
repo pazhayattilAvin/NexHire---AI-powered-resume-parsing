@@ -1,4 +1,20 @@
-# NexHire – Internal Test Report
+# NexHire
+
+NexHire is a recruitment prototype for uploading a PDF resume, reviewing a candidate profile and working with job applications. The React frontend calls a TypeScript API that handles accounts, files and saved results.
+
+**Demo mode.** The tested parser returns sample skills. It does not extract the applicant’s actual skills. Use a fictional resume and test account. The report below records the limitations of the real AI path.
+
+## Project diagrams
+
+| Account access | Demo parsing | Resume record |
+| --- | --- | --- |
+| ![Register, Sign in, Upload PDF](account-access.svg) | ![Upload, Mock parser, Sample skills](demo-parsing.svg) | ![Save result, Retrieve, Review profile](resume-record.svg) |
+
+## Try the upload flow
+
+Register a test account, sign in and upload a sample PDF. Retrieve the saved record and compare the displayed skills with the document. The flow demonstrates persistence, while the skills remain mock data.
+
+## Internal test report
 
 Tested on 25 August 2026 using the repository's installed dependencies.
 
