@@ -4,11 +4,13 @@ NexHire is a recruitment prototype for uploading a PDF resume, reviewing a candi
 
 **Demo mode.** The tested parser returns sample skills. It does not extract the applicant’s actual skills. Use a fictional resume and test account. The report below records the limitations of the real AI path.
 
-## Project diagrams
+## Screenshots
 
-| Account access | Demo parsing | Resume record |
+These screenshots follow a fictional internship from the recruiter’s editor to the candidate’s job board. The React frontend and Express API ran locally using SQLite and the project’s mock parsing mode.
+
+| Recruiter job editor | Saved job listing | Candidate dashboard |
 | --- | --- | --- |
-| ![Register, Sign in, Upload PDF](account-access.svg) | ![Upload, Mock parser, Sample skills](demo-parsing.svg) | ![Save result, Retrieve, Review profile](resume-record.svg) |
+| ![Recruiter job editor](job-editor.jpg) | ![Saved job listing](listings.jpg) | ![Candidate dashboard](candidate-jobs.jpg) |
 
 ## Try the upload flow
 
